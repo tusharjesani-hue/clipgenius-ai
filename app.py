@@ -127,4 +127,7 @@ with gr.Blocks(theme=gr.themes.Soft(primary_hue="violet", neutral_hue="slate"),
     run.click(make_clips,[video,length,count],[gallery,status])
     gr.Markdown("Only upload videos you own or have permission to edit. Use music you have rights to.")
 
-demo.queue(max_size=2).launch()
+demo.queue(max_size=2).launch(
+    server_name="0.0.0.0",
+    server_port=int(os.environ.get("PORT", 7860))
+)
